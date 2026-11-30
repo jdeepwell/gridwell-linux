@@ -30,6 +30,8 @@ Do not commit unless explicitly asked to.
 
 **Never run GUI tests**, drive the desktop, take screenshots, or start/stop/reload GNOME Shell. Do not install or enable extensions in the user's session. For visual or interactive checks, ask the human and say exactly what to try and what to expect.
 
+Before every release, run the Shexli static analyzer on the built zip (`pip install shexli` in a virtualenv, then `shexli dist/<zip>`) and fix what it reports.
+
 You may run: `tests/run.sh` (or `gjs -m tests/<file>.js`), `glib-compile-schemas --strict --dry-run extension/schemas/`, `scripts/build.sh`, and read-only commands (versions, `gsettings get`, the journal). Keep the macOS geometry edge cases covered in `tests/geometry.test.js`.
 
 Commands for the human:

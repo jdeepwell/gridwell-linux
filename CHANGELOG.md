@@ -8,7 +8,7 @@ First version submitted to extensions.gnome.org. No change in behaviour.
 
 ### Changed
 - Code comments describe the code itself, without references to development notes or the macOS sources.
-- Removed two unused helper functions.
+- Removed two unused helper functions and the fallbacks for GNOME versions before 49 (only GNOME 49 is supported).
 
 ## [1.0.0] - 2026-11-30
 
