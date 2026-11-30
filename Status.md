@@ -4,13 +4,12 @@ Working log for handing over between sessions. Spec, architecture and decisions 
 
 ## In progress
 
-### Stage 8: release 1.0.1 for extensions.gnome.org (2026-11-30)
+### Stage 8: EGO review of 1.0.1 (2026-11-30)
 
-- 1.0.0 released on GitHub (one fresh public commit; the full local history is kept in the local-only branch `history`).
-- Checked against the EGO review guidelines: compliant. Cleanup for 1.0.1: comments no longer refer to macOS files, Description.md or stages; unused `withoutGrid`/`serializeTriggerShortcut` removed; indicator comment fixed. No behaviour change.
-- 1.0.1 released on GitHub with `scripts/release.sh 1.0.1 --github`.
+- 1.0.0 and 1.0.1 released on GitHub (one fresh public commit; the full local history is kept in the local-only branch `history`).
+- 1.0.1 (cleanup for the EGO review guidelines, clean Shexli run, no behaviour change) uploaded to extensions.gnome.org by the owner on 2026-11-30.
 
-**Next step:** the owner uploads `dist/gridwell-1.0.1.shell-extension.zip` on https://extensions.gnome.org/upload/ and adds `assets/screenshot.png` as the screenshot. Then wait for the review and handle any reviewer feedback.
+**Next step:** wait for the EGO review and handle reviewer feedback (fix, bump to 1.0.2 with `scripts/release.sh`, re-upload). Once approved, add the EGO link to `README.md`.
 
 ## To do
 
@@ -18,11 +17,12 @@ Working log for handing over between sessions. Spec, architecture and decisions 
 - [ ] Optional: ESLint with the GNOME Shell config (`eslint`/`node` not installed).
 - [ ] Deferred (owner, 2026-11-28): older GNOME versions, X11 sessions, Xwayland clients.
 - [ ] Open question: KDE Plasma (KWin script) support.
+- [ ] Optional: README tip for remapping Caps Lock to Super (`xkb-options ['caps:super']`, GNOME Tweaks → Additional Layout Options; needs a logout/login on GNOME 49). Owner confirmed it works as GridWell trigger.
 - [ ] Not blocking: one nested-shell segfault on 2026-11-30 with no GridWell activity in the log; not seen again. If it recurs, get a backtrace with gdb and debuginfo and retry with GridWell disabled.
 
 ## Done (decisions and milestones)
 
-- **2026-11-30** 1.0.0 and 1.0.1 released on GitHub; 1.0.1 is the first EGO submission. Public repo starts from one fresh commit.
+- **2026-11-30** 1.0.0 and 1.0.1 released on GitHub; 1.0.1 uploaded to EGO (review pending). Public repo starts from one fresh commit.
 - **2026-11-30** Stage 8 decisions: 1.0.0, public GitHub repo, EGO + GitHub releases, onboarding notification, README emphasises resizing (GNOME already moves windows with Super+drag).
 - **2026-11-30** Stages 4–7 passed in the nested shell and the real session. Settings menu raises an already open prefs window.
 - **2026-11-30** Stage 7: edge shrink and bottom minimize. The bottom zone minimizes, it does not shrink (as on macOS).

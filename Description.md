@@ -13,7 +13,7 @@ The Linux port of **GridWell**, a window management utility that ships as a macO
 
 ## Status
 
-Stages 0–7 are done and tested (nested shell and real session, GNOME 49.5, 2026-11-30). Stage 8 (distribution): 1.0.1 released on GitHub, EGO review pending. The working log is `Status.md`.
+Stages 0–7 are done and tested (nested shell and real session, GNOME 49.5, 2026-11-30). Stage 8 (distribution): 1.0.1 released on GitHub and uploaded to EGO (2026-11-30), review pending. The working log is `Status.md`.
 
 ---
 
@@ -114,7 +114,7 @@ Coordinates are global logical stage pixels, Y down, like CoreGraphics: geometry
 5. ✅ Snapping (2026-11-30).
 6. ✅ Keys preferences, reduced: trigger fixed to Super (2026-11-30).
 7. ✅ Edge shrink and bottom minimize (2026-11-30).
-8. ◐ **Distribution.** Owner decisions (2026-11-30): version **1.0.0**; public repo **github.com/jdeepwell/gridwell-linux**; channels **EGO + GitHub releases**; onboarding notification included; README leads with resizing (GNOME already moves windows with Super+drag). `scripts/release.sh X.Y.Z [--github]` does checks, version bump, tag, zip and (with `--github`) push + GitHub release; the EGO upload is manual. Released: 1.0.0 (GitHub), 1.0.1 (GitHub, first EGO submission; cleanup for the review guidelines, clean Shexli run). Optional `.rpm`/`.deb` packages later.
+8. ◐ **Distribution.** Owner decisions (2026-11-30): version **1.0.0**; public repo **github.com/jdeepwell/gridwell-linux**; channels **EGO + GitHub releases**; onboarding notification included; README leads with resizing (GNOME already moves windows with Super+drag). `scripts/release.sh X.Y.Z [--github]` does checks, version bump, tag, zip and (with `--github`) push + GitHub release; the EGO upload is manual. Released: 1.0.0 (GitHub), 1.0.1 (GitHub + EGO upload, review pending; cleanup for the review guidelines, clean Shexli run). Optional `.rpm`/`.deb` packages later.
 
 ## Open questions
 
