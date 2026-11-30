@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<schemalist>
+  <schema id="org.gnome.shell.extensions.gridwell" path="/org/gnome/shell/extensions/gridwell/">
+
+    <!-- Grid -->
+    <key name="grid-config" type="s">
+      <default>'{}'</default>
+      <summary>Grid per monitor</summary>
+      <description>JSON object mapping a screen key ("WxH", or "WxH@x,y" when two monitors share a size) to {"columns": n, "rows": n}. Monitors without an entry use the default grid for their width.</description>
+    </key>
+    <key name="detected-monitors" type="s">
+      <default>'[]'</default>
+      <summary>Detected monitors (written by the shell)</summary>
+      <description>JSON list of the current monitors, written by the extension so the preferences window can show them. Not meant to be edited.</description>
+    </key>
+
+    <!-- Behaviour -->
+    <key name="raise-window-on-drag" type="b">
+      <default>true</default>
+      <summary>Raise window on drag</summary>
+      <description>Activate the window when a drag starts.</description>
+    </key>
+    <key name="min-window-width" type="i">
+      <range min="0" max="500"/>
+      <default>100</default>
+      <summary>Minimum window width</summary>
+      <description>Windows narrower than this are ignored. 0 turns the check off.</description>
+    </key>
+    <key name="min-window-height" type="i">
+      <range min="0" max="500"/>
+      <default>100</default>
+      <summary>Minimum window height</summary>
+      <description>Windows lower than this are ignored. 0 turns the check off.</description>
+    </key>
+    <key name="resize-border-percent" type="d">
+      <range min="1.0" max="50.0"/>
+      <default>25.0</default>
+      <summary>Resize border (percent)</summary>
+      <description>Size of the resize border, as a percentage of the window dimension.</description>
+    </key>
+    <key name="resize-border-min-pixels" type="i">
+      <range min="0" max="300"/>
+      <default>40</default>
+      <summary>Resize border minimum (pixels)</summary>
+      <description>The resize border is never thinner than this, up to 40 % of the window dimension.</description>
+    </key>
+
+    <!-- Screen edges -->
+    <key name="edge-zone-percent" type="d">
+      <range min="1.0" max="25.0"/>
+      <default>5.0</default>
+      <summary>Side edge zone width (percent)</summary>
+      <description>Width of the left and right edge-shrink zones, as a percentage of the monitor width.</description>
+    </key>
+    <key name="edge-shrink-min-width" type="i">
+      <range min="100" max="1500"/>
+      <default>400</default>
+      <summary>Minimum shrink width</summary>
+      <description>Edge shrink never makes a window narrower than this.</description>
+    </key>
+    <key name="bottom-zone-height" type="i">
+      <range min="10" max="200"/>
+      <default>40</default>
+      <summary>Bottom zone height</summary>
+      <description>Height of the bottom minimize zone in pixels.</description>
+    </key>
+    <key name="zone-preview-active" type="b">
+      <default>false</default>
+      <summary>Show edge zones (transient)</summary>
+      <description>Set by the preferences window while a zone slider is being dragged. The shell then shows the zones on all monitors.</description>
+    </key>
+
+    <!-- Keys -->
+    <key name="trigger-shortcut" type="s">
+      <default>'{"modifiers":["Super"]}'</default>
+      <summary>Drag trigger (developer setting)</summary>
+      <description>Not shown in the preferences: the drag trigger is Super. Only the nested test shell changes it (to Ctrl+Alt), because the host desktop keeps Super for itself. JSON {"modifiers": [...]}; modifier names: Shift, Control, Alt, Super.</description>
+    </key>
+    <key name="window-snap-modifiers" type="as">
+      <default>['Shift']</default>
+      <summary>Snap to all windows</summary>
+      <description>Modifiers that snap to the edges of all windows. Empty disables the feature.</description>
+    </key>
+    <key name="app-window-snap-modifiers" type="as">
+      <default>['Alt']</default>
+      <summary>Snap to windows of the same app</summary>
+      <description>Modifiers that snap to the edges of windows of the same app. Empty disables the feature.</description>
+    </key>
+    <key name="grid-snap-modifiers" type="as">
+      <default>['Control']</default>
+      <summary>Snap to grid</summary>
+      <description>Modifiers that snap to the monitor grid. Empty disables the feature.</description>
+    </key>
+    <key name="edge-shrink-modifiers" type="as">
+      <default>[]</default>
+      <summary>Edge shrink and bottom minimize</summary>
+      <description>Modifiers that enable edge shrink and bottom minimize. Empty (the default) disables the feature.</description>
+    </key>
+
+    <!-- State -->
+    <key name="paused" type="b">
+      <default>false</default>
+      <summary>Paused</summary>
+      <description>While paused, GridWell ignores the trigger completely.</description>
+    </key>
+    <key name="debug-logging" type="b">
+      <default>false</default>
+      <summary>Debug logging</summary>
+      <description>Log per-event details to the system journal. For development only.</description>
+    </key>
+    <key name="onboarding-shown" type="b">
+      <default>false</default>
+      <summary>Onboarding notification shown</summary>
+      <description>Set by the extension after it has shown the one-time "GridWell is running" notification. Not shown in the preferences.</description>
+    </key>
+    <key name="settings-version" type="i">
+      <default>1</default>
+      <summary>Settings version</summary>
+      <description>Used for future settings migrations.</description>
+    </key>
+  </schema>
+</schemalist>

@@ -1,0 +1,23 @@
+# macOS reference app — separate project, read-only here, never part of this repo
+/GridWell.macOS/
+
+# Logs (journal captures from test runs)
+*.log
+
+# Build output
+/build/
+/dist/
+*.zip
+
+# Compiled GSettings schemas (built at install time)
+gschemas.compiled
+
+# Editor / OS clutter
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+
+# Local agent settings
+.claude/settings.local.json

@@ -1,0 +1,11 @@
+{
+  "uuid": "gridwell@jdeepwell.github.io",
+  "name": "GridWell",
+  "description": "Resize windows from anywhere near an edge: hold Super and drag near any edge or corner of a window to resize it, or in the middle to move it. While dragging, hold a modifier combination to snap to a personal per-monitor grid, to other windows or to windows of the same app. Optional edge shrink and bottom minimize. Configure it from the GridWell menu in the top bar.",
+  "shell-version": [
+    "49"
+  ],
+  "settings-schema": "org.gnome.shell.extensions.gridwell",
+  "url": "https://github.com/jdeepwell/gridwell-linux",
+  "version-name": "1.0.0"
+}
