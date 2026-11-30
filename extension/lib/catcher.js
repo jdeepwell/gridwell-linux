@@ -2,8 +2,7 @@
 //
 // The catcher: an invisible, reactive, full-stage actor shown while the trigger is
 // held. Mutter delivers pointer events for client windows straight to the client,
-// before any extension filter sees them (Stage 0 result, Description.md → "Input
-// path"). With the catcher on top, a trigger press lands on a shell actor and
+// before any extension filter sees them. With the catcher on top, a trigger press lands on a shell actor and
 // reaches our event filter instead.
 //
 // A catcher that stays visible would swallow every click on the desktop, so the

@@ -1,9 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
-// Preferences → Keys page. Counterpart of KeysTab / ModifierCombinationRow in
-// GridWell.macOS/Gridwell/PreferencesView.swift, reduced for Linux: the drag
-// trigger is fixed (Super; see "Deliberate deviations" in Description.md) and
-// there is no mouse button trigger. Only the feature combinations are recorded.
+// Preferences → Keys page. The drag trigger (Super) is fixed and only shown for
+// information; the modifier combinations of the snapping features are recorded here.
 //
 // Runs in the preferences process (GTK4/libadwaita): no Meta, Main, St or Clutter.
 

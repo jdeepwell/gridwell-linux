@@ -1,8 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
 // GridWell modifier model: modifier names, Clutter mask matching, trigger shortcut.
-// Linux counterpart of GridWell.macOS/Gridwell/ModifierKey.swift and the matching
-// rules of ModifierKeyMonitor.swift.
 //
 // This module must stay free of gi:// and shell imports so it can be unit-tested
 // with plain `gjs -m tests/modifiers.test.js`. The Clutter.ModifierType bit values
@@ -104,8 +102,8 @@ export const SnapFeature = Object.freeze({
 
 /**
  * The snap feature whose combination is held exactly, or null.
- * Priority (MouseInteractionHandler.swift): same-app windows → all windows → grid.
- * The trigger's modifiers count as held, as on macOS: with trigger Super and grid
+ * Priority: same-app windows → all windows → grid.
+ * The trigger's modifiers count as held: with trigger Super and grid
  * snap Control, Super+Control is not a grid snap.
  *
  * @param {number} mask  Clutter modifier mask
@@ -127,7 +125,7 @@ export function activeSnapFeature(mask, combos) {
 
 /**
  * The drag features with a modifier combination, in display order.
- * Counterpart of macOS `ModifierFeature`. `key` is the GSettings key.
+ * `key` is the GSettings key.
  */
 export const FEATURES = Object.freeze([
     Object.freeze({id: 'windowSnap', key: 'window-snap-modifiers', name: 'All windows',
@@ -150,7 +148,7 @@ export function sameCombination(a, b) {
 /**
  * The feature that already uses `names`, other than the one at `featureKey`, or
  * null. An empty combination (disabled) never conflicts. Overlap with the drag
- * trigger is allowed. Same rule as macOS `conflictingFeature(for:excluding:)`.
+ * trigger is allowed.
  *
  * @param {Object<string, string[]>} combos  GSettings key → current combination
  * @param {string} featureKey  the GSettings key being set
@@ -174,14 +172,14 @@ export function displayString(names) {
  * The drag trigger: modifiers that must all be held (extra modifiers allowed).
  * On Linux it is fixed to Super. The `trigger-shortcut` setting is a hidden
  * developer override, used by the nested test shell (Ctrl+Alt), and is not shown
- * in the preferences. A regular key in the trigger (macOS: e.g. ⌃F) is not
- * supported: see "Deliberate deviations" in Description.md.
+ * in the preferences. A regular key in the trigger is not
+ * supported: extensions never see keys that go to a focused app.
  *
  * @typedef {object} TriggerShortcut
  * @property {string[]} modifiers   required modifiers (canonical, at least one)
  */
 
-/** The Linux trigger: Super (macOS: fn). */
+/** The drag trigger: Super. */
 export const DEFAULT_TRIGGER = Object.freeze({
     modifiers: Object.freeze([Modifier.SUPER]),
 });
@@ -210,11 +208,6 @@ export function parseTriggerShortcut(json) {
     if (modifiers.length === 0)
         return {trigger: DEFAULT_TRIGGER, error: 'no modifiers'};
     return {trigger: {modifiers}, error: null};
-}
-
-/** @param {TriggerShortcut} trigger */
-export function serializeTriggerShortcut(trigger) {
-    return JSON.stringify({modifiers: normalize(trigger.modifiers)});
 }
 
 /**

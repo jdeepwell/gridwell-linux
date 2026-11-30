@@ -108,14 +108,6 @@ test('parseTriggerShortcut: an old keyval field is ignored', () => {
     eq(trigger, {modifiers: ['Super']});
 });
 
-test('serializeTriggerShortcut round-trips', () => {
-    for (const t of [{modifiers: ['Super']}, {modifiers: ['Control', 'Alt']}]) {
-        const json = M.serializeTriggerShortcut(t);
-        eq(M.parseTriggerShortcut(json).trigger, t, json);
-    }
-    eq(M.serializeTriggerShortcut(M.DEFAULT_TRIGGER), '{"modifiers":["Super"]}');
-});
-
 test('isTriggerHeld: Super trigger with NumLock and extra Shift', () => {
     ok(M.isTriggerHeld(MOD4 | MOD2, M.DEFAULT_TRIGGER));
     ok(M.isTriggerHeld(MOD4 | SHIFT, M.DEFAULT_TRIGGER));

@@ -83,14 +83,11 @@ test('gridFor: two same-size monitors are configured separately', () => {
     eq(Grid.gridFor(FHD_RIGHT, rects, config), {columns: 2, rows: 2});
 });
 
-test('withGrid / withoutGrid: do not modify the input; values are clamped', () => {
+test('withGrid: does not modify the input; values are clamped', () => {
     const base = {a: {columns: 3, rows: 1}};
     const set = Grid.withGrid(base, 'b', 20, 2);
     eq(set, {a: {columns: 3, rows: 1}, b: {columns: 12, rows: 2}});
     eq(base, {a: {columns: 3, rows: 1}}, 'input unchanged');
-    const removed = Grid.withoutGrid(set, 'a');
-    eq(removed, {b: {columns: 12, rows: 2}});
-    ok('a' in set, 'input unchanged');
 });
 
 test('serializeGridConfig: sorted keys, round trip', () => {

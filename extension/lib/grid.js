@@ -1,19 +1,18 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
-// Grid size per monitor. Linux counterpart of the grid parts of
-// GridWell.macOS/Gridwell/GridConfigStore.swift: screen key, defaults, and the
+// Grid size per monitor: screen key, defaults, and the
 // `grid-config` setting (JSON object: screen key → {columns, rows}).
 //
 // Used by the shell (drag start) and by the preferences window. This module must
 // stay free of gi:// and shell imports so it can be unit-tested with plain
 // `gjs -m tests/grid.test.js`.
 
-/** Allowed ranges, as in the macOS preferences sliders. */
+/** Allowed ranges. */
 export const COLUMNS_RANGE = Object.freeze({min: 1, max: 12});
 export const ROWS_RANGE = Object.freeze({min: 1, max: 8});
 
 /**
- * Default column count for a monitor of `width` logical pixels (macOS: points).
+ * Default column count for a monitor of `width` logical pixels.
  *
  * @param {number} width
  * @returns {number}
@@ -36,7 +35,7 @@ export function defaultRows() {
 /**
  * Stable identifier of a monitor: its logical size ("2560x1440"), with the origin
  * appended ("2560x1440@0,0") when another monitor has the same size.
- * Same rule as macOS `screenKey(for:among:)`.
+ * Monitors of the same size get their position appended so they keep separate grids.
  *
  * @param {{x:number,y:number,width:number,height:number}} rect  monitor geometry
  * @param {Array<{x:number,y:number,width:number,height:number}>} allRects  every monitor
@@ -102,7 +101,7 @@ export function serializeGridConfig(config) {
 
 /**
  * The grid for a monitor: its `grid-config` entry, field by field, else the default
- * from its full width (not the work area, as on macOS).
+ * from its full width (not the work area).
  *
  * @param {{x:number,y:number,width:number,height:number}} rect  monitor geometry
  * @param {Array<{x:number,y:number,width:number,height:number}>} allRects  every monitor
@@ -118,7 +117,7 @@ export function gridFor(rect, allRects, config = {}) {
 }
 
 /**
- * A new config with the grid for `key` set. Both fields are stored, as on macOS.
+ * A new config with the grid for `key` set. Both fields are stored.
  *
  * @returns {Object<string, {columns: number, rows: number}>}
  */
@@ -127,13 +126,6 @@ export function withGrid(config, key, columns, rows) {
         ...config,
         [key]: {columns: clampInt(columns, COLUMNS_RANGE), rows: clampInt(rows, ROWS_RANGE)},
     };
-}
-
-/** A new config without an entry for `key` (back to the default). */
-export function withoutGrid(config, key) {
-    const copy = {...config};
-    delete copy[key];
-    return copy;
 }
 
 // MARK: - detected-monitors

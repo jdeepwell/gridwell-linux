@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
-// Preferences → Grid page. Counterpart of GridPreferencesTab / ScreenGridRow /
-// GridPreviewShape in GridWell.macOS/Gridwell/PreferencesView.swift.
+// Preferences → Grid page: columns and rows per monitor, with a preview.
 //
 // Runs in the preferences process (GTK4/libadwaita): no Meta, Main, St or Clutter.
 // The monitors come from `detected-monitors`, which the shell writes. Changes go to
@@ -13,7 +12,7 @@ import Gtk from 'gi://Gtk';
 
 import * as Grid from '../grid.js';
 
-// Preview colours, from the macOS GridPreviewShape. The column lines use the
+// Preview colours. The column lines use the
 // system accent colour.
 const BACKGROUND = [0.10, 0.12, 0.14, 1];
 const ALTERNATE = [0.13, 0.16, 0.19, 1];
@@ -159,7 +158,7 @@ export class GridPage {
     }
 }
 
-/** "3840 × 2160 · 150 % · DP-1 · Primary" (physical pixels, as on macOS). */
+/** "3840 × 2160 · 150 % · DP-1 · Primary" (physical pixels). */
 function describeMonitor(m) {
     const parts = [`${Math.round(m.rect.width * m.scale)} × ${Math.round(m.rect.height * m.scale)}`];
     if (m.scale !== 1)

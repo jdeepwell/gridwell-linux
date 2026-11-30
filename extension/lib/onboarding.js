@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
 // One-time notification after the first enable: where GridWell lives and how to
-// use it. Linux stand-in for the macOS onboarding ("where is GridWell" window and
-// the Accessibility prompt, which have no counterpart here).
+// use it.
 //
 // Shown a few seconds after enable, so it does not get lost in the login rush.
 // `onboarding-shown` (hidden setting) is set when it is shown. disable() removes

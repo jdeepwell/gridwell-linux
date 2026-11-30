@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
-// Preferences → Behaviour page. Counterpart of BehaviourTab in
-// GridWell.macOS/Gridwell/PreferencesView.swift. Number fields instead of sliders,
-// as on the Grid page.
+// Preferences → Behaviour page: raise on drag, minimum window size, resize border
+// and the screen edge zones.
 //
 // Changing a zone size shows the zones on all monitors (`zone-preview-active`)
 // until PREVIEW_LINGER_MS after the last change. The shell hides them on its own

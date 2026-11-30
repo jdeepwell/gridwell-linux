@@ -3,7 +3,7 @@
 // GridWell preferences. Runs in a separate GTK4/libadwaita process: no Meta,
 // Main, St or Clutter here. Talks to the shell only through GSettings.
 //
-// Pages: Grid (Stage 4), Behaviour (Stage 7), Keys (Stage 6).
+// Pages: Grid, Behaviour, Keys.
 
 import {ExtensionPreferences} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 

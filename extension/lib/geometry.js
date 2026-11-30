@@ -1,18 +1,18 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
 // GridWell geometry: drag zones, candidate frames, snapping and edge shrink.
-// 1:1 port of GridWell.macOS/Gridwell/GridSnapper.swift.
+// Ported from the GridWell macOS app, which behaves the same.
 //
 // This module must stay free of gi:// and shell imports so it can be unit-tested
 // with plain `gjs -m tests/geometry.test.js`.
 //
-// Conventions (same as CoreGraphics in the macOS app):
+// Conventions:
 //   - Global logical stage coordinates, origin top-left, Y pointing down.
 //   - Rect  = {x, y, width, height}   (same field names as Mtk.Rectangle)
 //   - Point = {x, y}
 //   - Size  = {width, height}
 //   - Values are floats. Rounding to integer pixels for move_resize_frame is the
-//     caller's job, except where the Swift code rounds itself (marked below).
+//     caller's job (see roundEdges), except where noted below.
 
 // MARK: - Drag zone
 
@@ -62,14 +62,13 @@ export function containsPoint(r, p) {
     return p.x >= r.x && p.x < maxX(r) && p.y >= r.y && p.y < maxY(r);
 }
 
-/** Swift `CGFloat.rounded()`: half away from zero (Math.round rounds -0.5 up). */
+/** Round half away from zero (Math.round rounds -0.5 up). */
 export function round(v) {
     return v < 0 ? -Math.round(-v) : Math.round(v);
 }
 
 /**
- * Rounds a frame to integer pixels for Mutter (not in the Swift code: AppKit
- * accepts fractional frames). The edges are rounded, not the size, so adjacent
+ * Rounds a frame to integer pixels for Mutter. The edges are rounded, not the size, so adjacent
  * grid cells with a fractional width share an edge instead of leaving a 1 px gap
  * or overlap. Math.round (floor(v + 0.5)) keeps an integer width unchanged for any x.
  */
@@ -186,7 +185,7 @@ export function candidateFrame(startFrame, delta, zone) {
  * @property {{x:number,y:number,width:number,height:number}} rect      full monitor geometry
  *     (used to find the monitor under the pointer)
  * @property {{x:number,y:number,width:number,height:number}} workArea  work area (grid and
- *     screen-edge snap lines; see "Deliberate deviations" in Description.md)
+ *     screen-edge snap lines)
  * @property {number} columns  grid columns (≥ 1)
  * @property {number} rows     grid rows (≥ 1)
  */
@@ -257,7 +256,7 @@ export function snap({candidate, otherWindows = [], zone, monitors, snapMode, po
 
 /**
  * The outer screen edges around `monitor`, per axis (Linux addition, see
- * "Deliberate deviations" in Description.md). Starts with the monitor's work area
+ * the window off the screen). Starts with the monitor's work area
  * and extends across every edge that another monitor touches, so only the outside
  * of the whole desktop bounds a snap, not the border between two monitors.
  *
@@ -305,7 +304,7 @@ export function gridYLines(area, rows) {
 
 /**
  * Returns the nearest value in `candidates` to `value` with its distance, or null.
- * On equal distance the first candidate wins (strict `<`, as in Swift).
+ * On equal distance the first candidate wins (strict `<`).
  */
 export function nearest(value, candidates) {
     if (candidates.length === 0)

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
-// Edge zone strips. Linux counterpart of GridWell.macOS/Gridwell/EdgeZoneOverlay.swift:
+// Edge zone strips:
 //   - EdgeZoneOverlay: one translucent, accent-tinted strip with a symbol. Used for
 //     the bottom minimize zone while a dragged window is in it.
 //   - ZonePreview: the side and bottom zones of every monitor while the zone

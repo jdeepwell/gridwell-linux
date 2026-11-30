@@ -2,6 +2,14 @@
 
 All notable changes to GridWell for Linux (GNOME Shell extension). The macOS app has its own changelog.
 
+## [1.0.1] - 2026-11-30
+
+First version submitted to extensions.gnome.org. No change in behaviour.
+
+### Changed
+- Code comments describe the code itself, without references to development notes or the macOS sources.
+- Removed two unused helper functions.
+
 ## [1.0.0] - 2026-11-30
 
 First release of GridWell for GNOME Shell 49 (Wayland).

@@ -1,24 +1,23 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
-// Drag session state machine. Linux counterpart of
-// GridWell.macOS/Gridwell/MouseInteractionHandler.swift.
+// Drag session state machine.
 //
 // A trigger press starts a session on the window under the pointer (or on
 // nothing) and takes a stage grab so that all motion and the release reach our
 // filter. Press, motion and release are suppressed.
 //
-// Stage 3: the window moves or resizes live, depending on where it was grabbed
+// Moving and resizing: the window moves or resizes live, depending on where it was grabbed
 // (geometry.dragZone). At drag start it is raised (raise-window-on-drag) and
 // unmaximized/untiled in place. Frame updates are coalesced to one per redraw.
 //
-// Stage 5: every motion and every modifier change recomputes the frame:
+// Snapping: every motion and every modifier change recomputes the frame:
 // candidate (start frame + pointer delta) → snap (mode from the exact modifier
 // match) → round → apply. Monitors and the other windows are snapshotted at drag
-// start, as on macOS. Releasing the snap combination returns the window to the
+// start. Releasing the snap combination returns the window to the
 // unsnapped candidate.
 //
-// Stage 7, edge shrink (move drags only, while the edge shrink combination is held
-// exactly; see Description.md → "Edge shrink and bottom minimize"): the monitor
+// Edge shrink (move drags only, while the edge shrink combination is held
+// exactly): the monitor
 // under the pointer is locked, the window shrinks in the side zones of its work
 // area, and a release in the bottom zone restores the drag-start frame and
 // minimizes the window. Full sizes of windows left shrunk are remembered.
@@ -105,7 +104,7 @@ export class DragController {
     onButtonPress(event) {
         const button = event.get_button();
         if (this._session)
-            return true; // other buttons are swallowed during a drag (as on macOS)
+            return true; // other buttons are swallowed during a drag
         if (button !== Clutter.BUTTON_PRIMARY)
             return false;
 
@@ -303,7 +302,7 @@ export class DragController {
         }
     }
 
-    /** Monitors and other windows for snapping. Taken once per drag (macOS does the same). */
+    /** Monitors and other windows for snapping. Taken once per drag. */
     _snapshot(s) {
         s.monitors = Monitors.monitorInfos(this._settings.gridConfig);
         s.appId = WindowList.appId(s.win);
@@ -319,7 +318,7 @@ export class DragController {
             return;
         const pointer = {x: s.lastX, y: s.lastY};
 
-        // Edge shrink comes first (macOS order); exact match, so never together with a snap.
+        // Edge shrink comes first; exact match, so never together with a snap.
         const shrink = s.zone === Geometry.MOVE &&
             Modifiers.isExactMatch(s.mods, this._settings.edgeShrinkModifiers);
         const feature = shrink ? 'edgeShrink' : Modifiers.activeSnapFeature(s.mods, this._settings);
@@ -337,7 +336,7 @@ export class DragController {
         }
         this._setMinimizeZone(s, null);
 
-        // After edge shrink was released: full size at the real pointer (macOS).
+        // After edge shrink was released: full size at the real pointer.
         const delta = {x: pointer.x - s.startX, y: pointer.y - s.startY};
         const candidate = s.shrinkUsed
             ? Geometry.frameAnchoredAt(s.fullSize, pointer, s.grabFraction)

@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
 // GNOME Shell / Mutter version differences, in one place.
-// Currently only GNOME 49 is supported (Description.md → Target matrix). When
-// older versions come back, their branches go here, not into the callers.
+// Currently only GNOME 49 is supported. Support for other versions belongs here,
+// not in the callers.
 
 import Clutter from 'gi://Clutter';
 import Meta from 'gi://Meta';

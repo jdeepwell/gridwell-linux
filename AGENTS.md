@@ -23,6 +23,7 @@ Do not commit unless explicitly asked to.
 - GNOME-version differences go into `lib/compat.js` only.
 - `prefs.js` runs in a separate GTK4/libadwaita process: no `Meta`, `Main`, `St`, `Clutter`. Shell ↔ prefs only through GSettings.
 - Never change the user's GNOME settings persistently.
+- Code comments must stand on their own for EGO reviewers: describe what the code does and why. No references to `GridWell.macOS/` files, `Description.md`, stages or other development notes, and no unused code (EGO rejects code that looks AI-generated or unnecessary).
 - Log with `console.*` and a `[GridWell]` prefix. Without `debug-logging` only warnings and errors.
 
 ## Testing

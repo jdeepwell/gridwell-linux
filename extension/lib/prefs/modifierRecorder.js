@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
 // Records a modifier-only combination from key presses and releases.
-// Counterpart of macOS `ModifierRecorderState` (PreferencesView.swift):
+// Rules:
 //   - only modifier keys count; other keys are ignored,
 //   - Escape cancels,
 //   - the combination held at the last *press* is committed once every key is

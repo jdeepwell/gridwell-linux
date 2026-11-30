@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
 // Grabbable windows on the active workspace, in stacking order, and hit-testing.
-// Linux counterpart of GridWell.macOS/Gridwell/WindowInfoProvider.swift.
-// Filters: Description.md → "Window list filters".
+// A window is grabbable when it is a normal window or dialog, not minimized, on the
+// active workspace, not fullscreen, and at least the configured minimum size.
 
 import Meta from 'gi://Meta';
 import Shell from 'gi://Shell';

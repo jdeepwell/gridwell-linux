@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
-// Input path: keymap watcher → catcher → stage event filter.
-// See Description.md → "Input path (Stage 0 result)".
+// Input path: keymap watcher → catcher → stage event filter. Mutter hands pointer
+// and key events for client windows straight to the client, so the extension only
+// sees a click while its catcher (see catcher.js) covers the screen.
 //
 //   1. The Clutter keymap's `state-changed` signal (fires regardless of focus)
 //      re-evaluates the trigger and shows/hides the catcher.

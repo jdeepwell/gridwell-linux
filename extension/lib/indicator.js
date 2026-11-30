@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
-// Top bar indicator. Counterpart of the MenuBarExtra in GridwellApp.swift.
+// Top bar indicator.
 // Menu: Settings…, Pause GridWell, About GridWell (+ a debug-only log action).
 // There is no Quit: users disable the extension instead.
 
@@ -62,12 +62,13 @@ class GridWellIndicator extends PanelMenu.Button {
         this.menu.addAction('About GridWell', () => this._showAbout());
     }
 
-    /** Reflect the cached settings (paused state, debug items). */
     /**
      * Bring an open settings window to the front, or open one. GNOME's prefs service
      * shows only one prefs window and rejects a second request without raising the
      * first ("Already showing a prefs dialog"; the shell logs that as an unhandled
-     * promise rejection), so an open window is activated here instead.
+     * promise rejection). So the menu looks for GridWell's own settings window (by
+     * the prefs app ID and the window title) and only activates it. No other
+     * extension or the extension system itself is touched.
      */
     openSettings() {
         try {
@@ -85,6 +86,7 @@ class GridWellIndicator extends PanelMenu.Button {
         }
     }
 
+    /** Reflect the cached settings (paused state, debug items). */
     update(settings) {
         this._pauseItem.setToggleState(settings.paused);
         this._icon.opacity = settings.paused ? PAUSED_OPACITY : 255;
